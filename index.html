@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Glowing Lamp Login Form</title>
+
+<!-- Geometric sans (icons are inline SVG below) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="haze" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+
+  <!-- colour picker + sound -->
+  <div class="toolbar">
+    <div class="dots" role="radiogroup" aria-label="Lamp colour">
+      <button class="dot" role="radio" aria-checked="true"  aria-label="Amber light"
+        data-accent="#ffb340" data-accent2="#ff8a1e" data-rgb="255,179,64"  style="--c:#ffb340"><span></span></button>
+      <button class="dot" role="radio" aria-checked="false" aria-label="Cyan light"
+        data-accent="#2fd8f2" data-accent2="#1597e8" data-rgb="47,216,242"  style="--c:#2fd8f2"><span></span></button>
+      <button class="dot" role="radio" aria-checked="false" aria-label="Pink light"
+        data-accent="#ff5fa8" data-accent2="#e83e8c" data-rgb="255,95,168"  style="--c:#ff5fa8"><span></span></button>
+      <button class="dot" role="radio" aria-checked="false" aria-label="Green light"
+        data-accent="#3fe08a" data-accent2="#14b866" data-rgb="63,224,138"  style="--c:#3fe08a"><span></span></button>
+      <button class="dot" role="radio" aria-checked="false" aria-label="White light"
+        data-accent="#f2f5ff" data-accent2="#c9d4f2" data-rgb="242,245,255" style="--c:#f2f5ff"><span></span></button>
+    </div>
+    <button class="sound-btn" id="soundBtn" aria-pressed="true" aria-label="Lamp sound on">
+      <svg id="icoSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg id="icoSoundOff" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+    </button>
+  </div>
+
+  <div class="scene">
+    <!-- ============ LAMP ============ -->
+    <div class="lamp-wrap" id="lampWrap">
+      <div class="cone-wrap" aria-hidden="true"><div class="cone"></div></div>
+      <div class="cone-wrap cone-wrap--inner" aria-hidden="true"><div class="cone cone--inner"></div></div>
+      <div class="pool" aria-hidden="true"></div>
+
+      <svg class="lamp-svg" viewBox="0 0 520 640" role="img" aria-label="Glowing desk lamp">
+        <defs>
+          <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#454c5e"/>
+            <stop offset=".45" stop-color="#171b26"/>
+            <stop offset="1" stop-color="#090b11"/>
+          </linearGradient>
+          <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6cf8a"/>
+            <stop offset=".55" stop-color="#c9963f"/>
+            <stop offset="1" stop-color="#8a5f1d"/>
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2c3244"/>
+            <stop offset=".5" stop-color="#141824"/>
+            <stop offset="1" stop-color="#05070c"/>
+          </linearGradient>
+        </defs>
+
+        <!-- halo behind the shade -->
+        <circle class="shade-halo" cx="398" cy="188" r="86"/>
+
+        <!-- base -->
+        <ellipse cx="135" cy="594" rx="120" ry="21" fill="#0c0f17"/>
+        <ellipse cx="135" cy="594" rx="113" ry="20" fill="none" stroke="url(#brassGrad)" stroke-width="2" opacity=".85"/>
+        <ellipse cx="135" cy="585" rx="94" ry="16" fill="#1b202e"/>
+        <ellipse cx="135" cy="581" rx="60" ry="10" fill="#232a3c"/>
+
+        <!-- lower stem -->
+        <path d="M135 578 L200 306" stroke="url(#stemGrad)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M131 572 L195 312" stroke="rgba(255,255,255,.16)" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- brass joint -->
+        <circle cx="200" cy="300" r="18" fill="url(#brassGrad)"/>
+        <circle cx="200" cy="300" r="8" fill="#241a08"/>
+        <circle cx="194" cy="293" r="4" fill="rgba(255,255,255,.55)"/>
+
+        <!-- upper arm -->
+        <path d="M200 300 L322 96" stroke="url(#stemGrad)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M197 294 L318 94" stroke="rgba(255,255,255,.14)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- shade, tilted so its mouth opens down-right -->
+        <g transform="translate(370 150) rotate(-38)">
+          <!-- neck -->
+          <rect x="-13" y="-104" width="26" height="30" rx="7" fill="url(#brassGrad)"/>
+          <!-- dome -->
+          <path d="M-84 46 C-84 -34 -48 -86 0 -86 C48 -86 84 -34 84 46 Z"
+                fill="url(#shadeGrad)" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/>
+          <!-- glossy highlight -->
+          <path d="M-56 -58 C-70 -26 -74 8 -71 38" fill="none"
+                stroke="rgba(255,255,255,.11)" stroke-width="8" stroke-linecap="round"/>
+          <!-- glowing underside -->
+          <ellipse class="svg-accent" cx="0" cy="46" rx="84" ry="19"/>
+          <ellipse class="bulb-core" cx="0" cy="44" rx="52" ry="11.5" opacity=".95"/>
+          <circle class="bulb-core" cx="0" cy="38" r="15"/>
+          <!-- brass rim -->
+          <ellipse cx="0" cy="46" rx="84" ry="19" fill="none"
+                   stroke="url(#brassGrad)" stroke-width="3"/>
+        </g>
+      </svg>
+
+      <!-- pull string -->
+      <div class="pull-wrap" id="pullWrap">
+        <div class="cord" id="cord" aria-hidden="true"></div>
+        <button class="knob" id="knob" aria-expanded="true"
+                aria-label="Pull to turn the lamp off"><span aria-hidden="true"></span></button>
+        <div class="hint" id="hint" aria-hidden="true">Pull to turn <b>off</b></div>
+      </div>
+    </div>
+
+    <!-- ============ LOGIN CARD ============ -->
+    <section class="card" id="card" aria-label="Sign in form">
+      <h1 id="cardTitle">Welcome</h1>
+      <p class="sub" id="cardSub">Sign in to continue to your account</p>
+
+      <div class="tabs" role="tablist" aria-label="Account mode">
+        <button class="tab" id="tabIn" role="tab" aria-selected="true">Sign In</button>
+        <button class="tab" id="tabUp" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="field name-field" id="nameField" hidden>
+          <label for="name">Full name</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.4 17c.7-1.7 1.8-2.5 3.1-2.5s2.4.8 3.1 2.5"/><path d="M14.5 9.5h4M14.5 13h4"/></svg>
+            <input id="name" type="text" placeholder="Enter your full name" autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="user">Username or Email</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.8 3.9-5.7 7.5-5.7s6.7 1.9 7.5 5.7"/></svg>
+            <input id="user" type="text" placeholder="Enter username or email" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pass">Password</label>
+            <a class="forgot" href="#" id="forgot">Forgot?</a>
+          </div>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+            <input id="pass" type="password" placeholder="Enter password" autocomplete="current-password" />
+            <button type="button" class="eye" id="eyeBtn" aria-label="Show password">
+              <svg id="icoEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icoEyeOff" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8c1.7 0 3.2.5 4.5 1.3M21.5 12S18 18.2 12 18.2c-1.7 0-3.2-.5-4.5-1.3"/><path d="m4 4 16 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" id="remember" checked />
+          Remember me
+        </label>
+
+        <button class="primary" type="submit" id="submitBtn">Sign In&nbsp;&rarr;</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="divider">OR CONTINUE WITH</div>
+      <div class="social">
+        <button type="button" data-provider="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-2.708 0-5.207-.898-7.212-2.413l-6.19 5.238C14.974 42.077 19.264 44 24 44c11.045 0 20-8.955 20-20 0-1.341-.138-2.65-.389-3.917z"/></svg>Google</button>
+        <button type="button" data-provider="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</button>
+        <button type="button" data-provider="Apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.1zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
